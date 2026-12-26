@@ -12,6 +12,8 @@ describe("isValidSlug()", () => {
     ["foo;bar", false],
     ["/etc/passwd", false],
     ["@foo", false],
+    [123, false],
+    [true, false],
   ])("should detect valid slugs", (input, expectedResult) => {
     expect(isValidSlug(input)).toBe(expectedResult);
   });
