@@ -22,5 +22,9 @@ jobs:
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
+      - name: Install dependencies
+        run: corepack enable && yarn install --frozen-lockfile
+      - name: Remove deprecated npm config
+        run: npm config delete always-auth --location=user --userconfig="$NPM_CONFIG_USERCONFIG"
       - name: Publish to npm
         run: npm publish --provenance --access public
